@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>班级考勤内容安全实验系统</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-shape bg-a"></div>
+  <div class="bg-shape bg-b"></div>
+
+  <main class="container">
+    <header class="hero">
+      <h1>班级考勤内容安全实验系统</h1>
+      <p>人脸识别 + 活体检测 + 合照识别 + 情绪分析</p>
+    </header>
+
+    <section class="panel">
+      <h2>接口配置</h2>
+      <div class="row">
+        <label for="apiBase">后端地址</label>
+        <input id="apiBase" value="http://127.0.0.1:8000" />
+        <button id="btnHealth">健康检查</button>
+      </div>
+      <p id="healthText" class="hint"></p>
+    </section>
+
+    <section class="panel grid-2">
+      <div>
+        <h2>摄像头采集</h2>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <div>
+            <p style="font-size: 12px; margin: 0 0 6px 0; color: #666;">实时摄像头</p>
+            <video id="video" autoplay playsinline style="width: 100%; max-width: 280px; border-radius: 10px; border: 2px solid #999;"></video>
+          </div>
+          <div>
+            <p style="font-size: 12px; margin: 0 0 6px 0; color: #666;">拍照预览</p>
+            <canvas id="canvas" width="640" height="480" style="width: 100%; max-width: 280px; border-radius: 10px; border: 2px solid #ccc; background: #f0f0f0;"></canvas>
+          </div>
+        </div>
+        <div class="row" style="margin-top: 10px;">
+          <button id="btnOpenCam">开启摄像头</button>
+          <button id="btnCapture">拍照</button>
+        </div>
+      </div>
+
+      <div>
+        <h2>学生注册</h2>
+        <div class="col">
+          <input id="studentId" placeholder="学号，例如 2026001" />
+          <input id="studentName" placeholder="姓名" />
+          <button id="btnRegister">使用当前照片注册</button>
+          <p id="registerText" class="hint"></p>
+        </div>
+
+        <h2>考勤打卡</h2>
+        <div class="col">
+          <input id="classroomId" value="class-A" placeholder="班级编号" />
+          <button id="btnAttendance">使用当前照片考勤</button>
+          <pre id="attendanceText"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>合照识别</h2>
+      <div class="row">
+        <input id="activityName" value="校园活动" placeholder="活动名称" />
+        <input id="groupFile" type="file" accept="image/*" />
+        <button id="btnGroup">上传并识别</button>
+      </div>
+      <pre id="groupText"></pre>
+    </section>
+
+    <section class="panel grid-2">
+      <div>
+        <h2>活动参与统计</h2>
+        <button id="btnActivityReport">刷新活动报表</button>
+        <pre id="activityReportText"></pre>
+      </div>
+      <div>
+        <h2>情绪统计</h2>
+        <button id="btnEmotionReport">刷新情绪报表</button>
+        <pre id="emotionReportText"></pre>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
